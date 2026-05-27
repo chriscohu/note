@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下午上班公司清單列表</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .company-container {
+            max-width: 850px;
+            margin: 4rem auto;
+            padding: 2.5rem;
+        }
+        .company-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+        .company-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+        .company-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--glass-border-focus);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .company-info h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .company-info p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .company-info i {
+            color: var(--accent-blue);
+        }
+        .shift-badge {
+            background: rgba(192, 132, 252, 0.12);
+            color: var(--accent-purple);
+            border: 1px solid rgba(192, 132, 252, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .back-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+        .back-link:hover {
+            color: var(--text-primary);
+            transform: translateX(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="company-container glass">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 1.5rem;">
+            <div>
+                <h2>要找下午上班的公司清單列表</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">Companies Offering Afternoon / Late Shifts</p>
+            </div>
+            <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> 返回主頁</a>
+        </div>
+        
+        <div class="company-list">
+            <div class="company-card">
+                <div class="company-info">
+                    <h4>極光科技股份有限公司 (Aurora Tech)</h4>
+                    <p><i class="fa-solid fa-location-dot"></i> 台北市信義區信義路五段 • 軟體研發部</p>
+                </div>
+                <div class="shift-badge">
+                    <i class="fa-regular fa-clock"></i> 13:00 - 22:00
+                </div>
+            </div>
+            
+            <div class="company-card">
+                <div class="company-info">
+                    <h4>未來遊戲工作室 (Future Games Studio)</h4>
+                    <p><i class="fa-solid fa-location-dot"></i> 新北市板橋區縣民大道 • 遊戲設計部</p>
+                </div>
+                <div class="shift-badge">
+                    <i class="fa-regular fa-clock"></i> 14:00 - 23:00
+                </div>
+            </div>
+            
+            <div class="company-card">
+                <div class="company-info">
+                    <h4>星雲數位行銷 (Nebula Digital)</h4>
+                    <p><i class="fa-solid fa-location-dot"></i> 台中市西屯區台灣大道 • 廣告社群部</p>
+                </div>
+                <div class="shift-badge">
+                    <i class="fa-regular fa-clock"></i> 13:30 - 22:30
+                </div>
+            </div>
+            
+            <div class="company-card">
+                <div class="company-info">
+                    <h4>黑客極客資安 (Geek Security Corp)</h4>
+                    <p><i class="fa-solid fa-location-dot"></i> 新竹市東區光復路 • 資安監控中心</p>
+                </div>
+                <div class="shift-badge">
+                    <i class="fa-regular fa-clock"></i> 15:00 - 24:00
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

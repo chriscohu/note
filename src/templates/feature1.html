@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台股股市 - 實時股價</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .stock-container {
+            max-width: 850px;
+            margin: 4rem auto;
+            padding: 2.5rem;
+        }
+        .stock-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+        .stock-table th, .stock-table td {
+            padding: 1.25rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .stock-table th {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .price-up {
+            color: var(--accent-red); /* Taiwan stock market UP is RED */
+            font-weight: 700;
+        }
+        .price-down {
+            color: var(--accent-green); /* Taiwan stock market DOWN is GREEN */
+            font-weight: 700;
+        }
+        .flash-up {
+            animation: flashRed 0.6s ease-out;
+        }
+        .flash-down {
+            animation: flashGreen 0.6s ease-out;
+        }
+        @keyframes flashRed {
+            0% { background-color: rgba(248, 113, 113, 0.25); }
+            100% { background-color: transparent; }
+        }
+        @keyframes flashGreen {
+            0% { background-color: rgba(74, 222, 128, 0.25); }
+            100% { background-color: transparent; }
+        }
+        .back-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+        .back-link:hover {
+            color: var(--text-primary);
+            transform: translateX(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="stock-container glass">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 1.5rem;">
+            <div>
+                <h2>台股股市的股價+實時股價</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">Real-time Simulated Taiwan Stock Board</p>
+            </div>
+            <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> 返回主頁</a>
+        </div>
+        
+        <table class="stock-table">
+            <thead>
+                <tr>
+                    <th>股號 / 股名</th>
+                    <th>成交價</th>
+                    <th>漲跌</th>
+                    <th>漲跌幅</th>
+                    <th>最高</th>
+                    <th>最低</th>
+                </tr>
+            </thead>
+            <tbody id="stock-list">
+                <!-- Dynamic content -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const stocks = [
+            { id: "2330", name: "台積電", price: 940.0, prev: 935.0, high: 945.0, low: 932.0 },
+            { id: "2454", name: "聯發科", price: 1205.0, prev: 1210.0, high: 1220.0, low: 1195.0 },
+            { id: "2317", name: "鴻海", price: 185.5, prev: 184.0, high: 187.0, low: 183.0 },
+            { id: "2382", name: "廣達", price: 292.0, prev: 288.5, high: 295.0, low: 287.0 },
+            { id: "2603", name: "長榮", price: 198.5, prev: 199.5, high: 202.0, low: 197.0 }
+        ];
+
+        function renderStocks() {
+            const list = document.getElementById("stock-list");
+            list.innerHTML = stocks.map(s => {
+                const diff = (s.price - s.prev).toFixed(2);
+                const pct = ((diff / s.prev) * 100).toFixed(2);
+                const isUp = diff >= 0;
+                const sign = isUp ? "+" : "";
+                const colorClass = isUp ? "price-up" : "price-down";
+                
+                return `
+                    <tr id="stock-${s.id}">
+                        <td style="font-weight: 600;">${s.id} ${s.name}</td>
+                        <td class="stock-price" style="font-family: monospace; font-weight: 700;">${s.price.toFixed(2)}</td>
+                        <td class="${colorClass}" style="font-family: monospace;">${sign}${diff}</td>
+                        <td class="${colorClass}" style="font-family: monospace;">${sign}${pct}%</td>
+                        <td style="font-family: monospace; color: var(--text-secondary);">${s.high.toFixed(2)}</td>
+                        <td style="font-family: monospace; color: var(--text-secondary);">${s.low.toFixed(2)}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function updateStockPrices() {
+            stocks.forEach(s => {
+                const changePct = (Math.random() * 0.008 - 0.004); // -0.4% to +0.4%
+                const oldPrice = s.price;
+                s.price = parseFloat((s.price * (1 + changePct)).toFixed(2));
+                if (s.price > s.high) s.high = s.price;
+                if (s.price < s.low) s.low = s.price;
+                
+                const row = document.getElementById(`stock-${s.id}`);
+                if (row) {
+                    const priceTd = row.querySelector(".stock-price");
+                    priceTd.textContent = s.price.toFixed(2);
+                    
+                    // Flash animations
+                    row.classList.remove("flash-up", "flash-down");
+                    void row.offsetWidth; // Reflow
+                    if (s.price > oldPrice) {
+                        row.classList.add("flash-up");
+                    } else if (s.price < oldPrice) {
+                        row.classList.add("flash-down");
+                    }
+                }
+            });
+            renderStocks();
+        }
+
+        renderStocks();
+        setInterval(updateStockPrices, 2000); // 2s intervals
+    </script>
+</body>
+</html>

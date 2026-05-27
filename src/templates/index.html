@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Cloud Manager - Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-cloud-bolt logo-icon"></i>
+                <span class="brand-name">AetherCloud</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" id="nav-instances">
+                    <i class="fa-solid fa-server"></i> EC2 Instances
+                </a>
+                <a href="#" class="nav-item" id="nav-s3">
+                    <i class="fa-solid fa-database"></i> S3 Buckets
+                </a>
+                <a href="#" class="nav-item" id="nav-rds">
+                    <i class="fa-solid fa-network-wired"></i> RDS Databases
+                </a>
+                <a href="/feature1" class="nav-item" id="nav-feature1" target="_blank">
+                    <i class="fa-solid fa-arrow-trend-up"></i> Feature 1
+                </a>
+                <a href="/feature2" class="nav-item" id="nav-feature2" target="_blank">
+                    <i class="fa-solid fa-briefcase"></i> Feature 2
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">AWS</div>
+                    <div class="user-info">
+                        <p class="user-name">Developer Admin</p>
+                        <p class="user-role">AWS Sandbox</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="topbar">
+                <div class="page-title">
+                    <h1 id="main-heading">AWS Control Center</h1>
+                    <p class="subtitle">Real-time resource monitor & manager</p>
+                </div>
+                <div class="header-actions">
+                    <div class="status-indicator">
+                        <span class="status-dot pulsing"></span>
+                        <span class="status-text">Cloud Connection Active</span>
+                    </div>
+                    <button class="refresh-btn" id="refresh-btn">
+                        <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                    </button>
+                </div>
+            </header>
+
+            <!-- Metrics Grid -->
+            <section class="metrics-grid">
+                <div class="metric-card glass">
+                    <div class="metric-header">
+                        <span class="metric-title">Running EC2 Nodes</span>
+                        <i class="fa-solid fa-server icon-blue"></i>
+                    </div>
+                    <div class="metric-value" id="metric-running-instances">- / -</div>
+                    <div class="metric-desc">Instances actively running</div>
+                </div>
+                
+                <div class="metric-card glass">
+                    <div class="metric-header">
+                        <span class="metric-title">Simulated CPU Load</span>
+                        <i class="fa-solid fa-microchip icon-orange"></i>
+                    </div>
+                    <div class="metric-value" id="metric-cpu-load">-%</div>
+                    <div class="metric-progress-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill fill-orange" id="cpu-progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="metric-card glass">
+                    <div class="metric-header">
+                        <span class="metric-title">Simulated Bandwidth</span>
+                        <i class="fa-solid fa-gauge-high icon-green"></i>
+                    </div>
+                    <div class="metric-value" id="metric-network">- MB/s</div>
+                    <div class="metric-desc">Mock network ingress rate</div>
+                </div>
+            </section>
+
+            <!-- Resources Panel -->
+            <section class="dashboard-section glass">
+                <div class="section-header">
+                    <h2 id="section-title">All Cloud Resources</h2>
+                    <p class="section-subtitle" id="section-subtitle">Manage state, review status, and simulate cloud actions.</p>
+                </div>
+
+                <!-- Main dynamic content wrapper -->
+                <div class="dynamic-wrapper">
+                    <!-- EC2 Panel -->
+                    <div class="resource-group" id="group-ec2">
+                        <h3>EC2 Instances</h3>
+                        <div class="table-container">
+                            <table class="resource-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name / ID</th>
+                                        <th>Instance Type</th>
+                                        <th>Status</th>
+                                        <th>Public IP</th>
+                                        <th>Uptime</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ec2-list">
+                                    <tr>
+                                        <td colspan="6" class="loading-placeholder">Loading instances...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- S3 & RDS Container (Used on Dashboard View) -->
+                    <div class="two-column-grid" id="dashboard-secondary-grid">
+                        <!-- S3 Panel -->
+                        <div class="resource-group" id="group-s3">
+                            <h3>S3 Storage Buckets</h3>
+                            <div class="grid-list" id="s3-list">
+                                <div class="loading-placeholder">Loading buckets...</div>
+                            </div>
+                        </div>
+                        
+                        <!-- RDS Panel -->
+                        <div class="resource-group" id="group-rds">
+                            <h3>RDS Databases</h3>
+                            <div class="grid-list" id="rds-list">
+                                <div class="loading-placeholder">Loading databases...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Logic Script -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
